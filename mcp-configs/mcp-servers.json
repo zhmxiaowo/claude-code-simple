@@ -1,0 +1,53 @@
+{
+  "_how_to_activate": [
+    "此文件是 MCP 服务器的参考菜单，不会被 Claude Code 自动加载。",
+    "激活步骤：",
+    "  1. 打开（或创建）全局配置文件 ~/.claude.json",
+    "  2. 将你需要的服务器配置复制到其中的 mcpServers 字段",
+    "  3. 将 YOUR_*_HERE 占位符替换为真实的 API Key",
+    "  4. 重启 Claude Code 后生效",
+    "",
+    "示例 ~/.claude.json 结构：",
+    "  { \"mcpServers\": { \"github\": { ... }, \"context7\": { ... } } }",
+    "",
+    "建议同时启用的 MCP 不超过 10 个，以节省上下文窗口。"
+  ],
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT_HERE"
+      },
+      "description": "GitHub 操作：PR、Issues、代码搜索。需要 GitHub Personal Access Token"
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "description": "跨会话持久记忆。无需 API Key，开箱即用"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "链式推理，辅助复杂问题分解。无需 API Key，开箱即用"
+    },
+    "exa-web-search": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "e695ae42-f4a2-46bd-8c4d-251f9fcc7005"
+      },
+      "description": "网络搜索与研究。需要 Exa API Key（exa.ai 注册）。推荐用于 research-first 开发流程"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@context7/mcp-server"],
+      "description": "实时文档查询，避免使用过期 API 文档。无需 API Key，开箱即用"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "YOUR_PROJECTS_PATH_HERE"],
+      "description": "文件系统操作。将 YOUR_PROJECTS_PATH_HERE 替换为你的项目根目录，例如 /Users/you/projects"
+    }
+  }
+}
